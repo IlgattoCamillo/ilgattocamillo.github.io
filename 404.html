@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyConnection</title>
+<style>
+:root{color-scheme:light dark;--fg:#2b1d14;--muted:#7a6656;--bg:#faf6f1;--card:#fff;--accent:#8a4b23}
+@media (prefers-color-scheme:dark){:root{--fg:#f3ece6;--muted:#b8a798;--bg:#1b1410;--card:#2a201a;--accent:#e0a36f}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+main{max-width:420px;width:100%;background:var(--card);border-radius:20px;padding:32px 28px;box-shadow:0 8px 30px rgba(0,0,0,.08);text-align:center}
+.cup{font-size:56px;line-height:1}
+h1{font-size:24px;margin:12px 0 4px}
+.id{font:600 20px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);margin:4px 0 16px}
+p{margin:12px 0;color:var(--muted)}
+.tip{font-size:15px;text-align:left;background:rgba(138,75,35,.08);border-radius:12px;padding:12px 14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="cup">☕️</div>
+  <h1 id="title">EasyConnection</h1>
+  <div class="id" id="machine" hidden></div>
+  <p id="text">Pagina non trovata.</p>
+  <p class="tip" id="tip" hidden>
+    <b>Hai già l'app EasyConnection?</b><br>
+    Riavvicina l'iPhone al tag e tocca la notifica. Se si apre di nuovo questa pagina,
+    tieni premuto il link nella notifica e scegli <b>Apri in “EasyConnection”</b>:
+    iOS se lo ricorda per le volte successive.
+  </p>
+</main>
+<script>
+  // Indirizzo del tag: /m/<ID macchina>
+  var m = location.pathname.match(/^\/m\/([^\/?#]+)/);
+  if (m) {
+    var id = decodeURIComponent(m[1]);
+    document.title = "Macchina " + id + " · EasyConnection";
+    document.getElementById("title").textContent = "Macchina per caffè";
+    var el = document.getElementById("machine");
+    el.textContent = id; el.hidden = false;
+    document.getElementById("text").textContent =
+      "Per collegarti a questa macchina serve l'app EasyConnection sull'iPhone.";
+    document.getElementById("tip").hidden = false;
+  }
+</script>
+</body>
+</html>
