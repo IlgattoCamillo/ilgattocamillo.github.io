@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["NNZX46QR9Y.ilGattoCamillo.EasyConnection"],
+        "components": [
+          { "/": "/m/*", "comment": "Tag NFC sulla macchina: apre l'app e si collega alla macchina indicata" }
+        ]
+      }
+    ]
+  }
+}
